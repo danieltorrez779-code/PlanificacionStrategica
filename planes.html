@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Disney+ | Planes y En Vivo</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="index.html" class="brand">
+      <img src="img/logo-disney.png" alt="Disney+" class="nav-logo-img"
+           style="height: 32px; width: auto; display: block;">
+    </a>
+    <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <nav class="nav">
+      <a href="index.html">INICIO</a>
+      <a href="planes.html" class="active">PLANES Y EN VIVO</a>
+      <a href="datos.html">HISTORIAL DE TARIFAS</a>
+      <a href="simulador.html">SIMULADOR E IA</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ============================================================
+         1) LO MÁS VISTO EN DISNEY+
+         Estilos inline anti-flash (evitan FOUC antes del CSS externo)
+         ============================================================ -->
+    <section class="posters-section" data-reveal style="margin-top:40px;">
+      <div class="posters-header">
+        <h2 class="posters-title">Lo más visto en Disney+</h2>
+        <p class="posters-sub">Contenido destacado del momento</p>
+      </div>
+
+      <div class="poster-grid">
+
+        <article class="poster-card glow-card" data-tilt>
+          <div class="poster-image" style="overflow: hidden; position: relative;">
+            <img src="img/poster1.jpg" alt="Zootopia 2" width="220" height="330" loading="lazy"
+                 style="width: 100%; height: 290px; max-height: 290px; object-fit: cover; display: block;">
+          </div>
+          <div class="poster-info">
+            <h3 class="poster-title">Zootopia 2</h3>
+            <span class="poster-tag tag-estandar">Incluido en Estándar</span>
+          </div>
+        </article>
+
+        <article class="poster-card glow-card" data-tilt>
+          <div class="poster-image" style="overflow: hidden; position: relative;">
+            <img src="img/poster2.jpg" alt="Zootopia" width="220" height="330" loading="lazy"
+                 style="width: 100%; height: 290px; max-height: 290px; object-fit: cover; display: block;">
+          </div>
+          <div class="poster-info">
+            <h3 class="poster-title">Zootopia</h3>
+            <span class="poster-tag tag-estandar">Incluido en Estándar</span>
+          </div>
+        </article>
+
+        <article class="poster-card glow-card" data-tilt>
+          <div class="poster-image" style="overflow: hidden; position: relative;">
+            <img src="img/poster3.jpg" alt="Piratas del Caribe: La Maldición del Perla Negra" width="220" height="330" loading="lazy"
+                 style="width: 100%; height: 290px; max-height: 290px; object-fit: cover; display: block;">
+          </div>
+          <div class="poster-info">
+            <h3 class="poster-title">Piratas del Caribe: La Maldición del Perla Negra</h3>
+            <span class="poster-tag tag-estandar">Incluido en Estándar</span>
+          </div>
+        </article>
+
+        <article class="poster-card glow-card" data-tilt>
+          <div class="poster-image" style="overflow: hidden; position: relative;">
+            <img src="img/poster4.jpg" alt="Titanic" width="220" height="330" loading="lazy"
+                 style="width: 100%; height: 290px; max-height: 290px; object-fit: cover; display: block;">
+          </div>
+          <div class="poster-info">
+            <h3 class="poster-title">Titanic</h3>
+            <span class="poster-tag tag-estandar">Incluido en Estándar</span>
+          </div>
+        </article>
+
+        <article class="poster-card glow-card" data-tilt>
+          <div class="poster-image" style="overflow: hidden; position: relative;">
+            <img src="img/poster5.jpg" alt="Los Increíbles 2" width="220" height="330" loading="lazy"
+                 style="width: 100%; height: 290px; max-height: 290px; object-fit: cover; display: block;">
+          </div>
+          <div class="poster-info">
+            <h3 class="poster-title">Los Increíbles 2</h3>
+            <span class="poster-tag tag-estandar">Incluido en Estándar</span>
+          </div>
+        </article>
+
+        <article class="poster-card glow-card" data-tilt>
+          <div class="poster-image" style="overflow: hidden; position: relative;">
+            <img src="img/poster6.jpg" alt="Intensamente 2" width="220" height="330" loading="lazy"
+                 style="width: 100%; height: 290px; max-height: 290px; object-fit: cover; display: block;">
+          </div>
+          <div class="poster-info">
+            <h3 class="poster-title">Intensamente 2</h3>
+            <span class="poster-tag tag-estandar">Incluido en Estándar</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         2) COMPARATIVA OFICIAL
+         ============================================================ -->
+    <section class="official-compare" data-reveal>
+      <div class="compare-header">
+        <h2 class="compare-title">¿Qué plan vas a elegir?</h2>
+        <p class="compare-sub">Podrás modificarlo o cancelarlo cuando quieras.</p>
+      </div>
+
+      <div class="compare-grid">
+
+        <!-- Badge "Más popular" -->
+        <div class="compare-row">
+          <div class="compare-cell compare-cell-label" style="border-bottom:none;"></div>
+          <div class="compare-cell compare-cell-premium compare-cell-badge">
+            <span class="badge-popular">Más popular</span>
+          </div>
+          <div class="compare-cell" style="border-bottom:none;"></div>
+        </div>
+
+        <!-- Nombres y precio -->
+        <div class="compare-row">
+          <div class="compare-cell compare-cell-label"></div>
+          <div class="compare-cell compare-cell-premium">
+            <div class="plan-btn plan-btn-premium">PREMIUM</div>
+            <div class="plan-price">USD 18,99 / mes <small>(final)</small></div>
+          </div>
+          <div class="compare-cell">
+            <div class="plan-btn plan-btn-std">ESTÁNDAR</div>
+            <div class="plan-price">USD 12,49 / mes <small>(final)</small></div>
+          </div>
+        </div>
+
+        <!-- Plan anual -->
+        <div class="compare-row">
+          <div class="compare-cell compare-cell-label">Plan anual</div>
+          <div class="compare-cell compare-cell-premium">
+            <strong>USD 157,99 / año</strong>
+            <div class="compare-note">12 meses al precio de 9</div>
+          </div>
+          <div class="compare-cell">
+            <strong>USD 103,99 / año</strong>
+            <div class="compare-note">12 meses al precio de 9</div>
+          </div>
+        </div>
+
+        <!-- ESPN -->
+        <div class="compare-row">
+          <div class="compare-cell compare-cell-label">Canales de ESPN y deportes</div>
+          <div class="compare-cell compare-cell-premium">
+            <span><span class="check-cyan">✓</span> Todos los canales</span>
+            <div class="compare-note">+500 eventos deportivos al mes</div>
+          </div>
+          <div class="compare-cell">
+            <span class="dash-muted">—</span>
+          </div>
+        </div>
+
+        <!-- Estrenos -->
+        <div class="compare-row">
+          <div class="compare-cell compare-cell-label">Estrenos de películas y series</div>
+          <div class="compare-cell compare-cell-premium">
+            <span><span class="check-cyan">✓</span> Disney, Pixar, Marvel, Star Wars, NatGeo y Hulu</span>
+          </div>
+          <div class="compare-cell">
+            <span><span class="check-cyan">✓</span> Disney, Pixar, Marvel, Star Wars, NatGeo y Hulu</span>
+          </div>
+        </div>
+
+        <!-- Calidad -->
+        <div class="compare-row">
+          <div class="compare-cell compare-cell-label">Calidad de video</div>
+          <div class="compare-cell compare-cell-premium">
+            <strong>4K UHD / HDR</strong>
+            <div class="compare-note">Dolby Atmos</div>
+          </div>
+          <div class="compare-cell">
+            <span class="dash-muted">—</span>
+          </div>
+        </div>
+
+        <!-- Dispositivos -->
+        <div class="compare-row">
+          <div class="compare-cell compare-cell-label">Dispositivos en simultáneo</div>
+          <div class="compare-cell compare-cell-premium">
+            <strong>4 dispositivos</strong>
+          </div>
+          <div class="compare-cell">
+            <strong>2 dispositivos</strong>
+          </div>
+        </div>
+
+        <!-- Descargas -->
+        <div class="compare-row">
+          <div class="compare-cell compare-cell-label">Descargas sin conexión</div>
+          <div class="compare-cell compare-cell-premium">
+            <span><span class="check-cyan">✓</span> Sí</span>
+          </div>
+          <div class="compare-cell">
+            <span><span class="check-cyan">✓</span> Sí</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         3) CONTADOR EN VIVO
+         ============================================================ -->
+    <section class="live-section">
+      <div class="live-card glow-card" data-tilt data-reveal>
+
+        <div class="live-badge live-flat" id="heroLiveBadge">
+          <span class="live-dot"></span>
+          <span>EN VIVO</span>
+          <span id="heroDeltaDisplay"
+                style="font-variant-numeric:tabular-nums;min-width:70px;text-align:left;"></span>
+        </div>
+
+        <div class="live-number flash-up" id="heroCounter" aria-live="polite">125,000,000</div>
+
+        <div class="live-label">SUSCRIPTORES ACTIVOS EN EL MUNDO</div>
+
+        <div class="live-revenue">
+          <span class="live-revenue-label">Ingresos estimados hoy:</span>
+          <span class="live-revenue-value" id="heroIngresos">$0</span>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/effects.js"></script>
+  <script>
+  /* ============================================================
+     Live counter
+     ============================================================ */
+  (function () {
+    'use strict';
+
+    function numUs(v) {
+      return Math.round(v).toLocaleString('en-US');
+    }
+
+    var estadoContador = null;
+    var resumenCache = null;
+    var intervalo = null;
+
+    function getResumen() {
+      if (!resumenCache) resumenCache = Disney.datos.resumen();
+      return resumenCache;
+    }
+
+    function renderDigits(contenedor, texto) {
+      var hijos = contenedor.children;
+      if (hijos.length !== texto.length) {
+        contenedor.innerHTML = '';
+        for (var i = 0; i < texto.length; i++) {
+          var ch = texto[i];
+          var span = document.createElement('span');
+          span.className = (ch === ',' || ch === '.') ? 'digit-sep' : 'digit';
+          span.textContent = ch;
+          contenedor.appendChild(span);
+        }
+        return;
+      }
+      for (var j = 0; j < texto.length; j++) {
+        var ch2 = texto[j];
+        var el = hijos[j];
+        if (el.textContent === ch2) continue;
+        if (ch2 === ',' || ch2 === '.') { el.textContent = ch2; continue; }
+        el.textContent = ch2;
+        el.classList.remove('digit-pop');
+        void el.offsetWidth;
+        el.classList.add('digit-pop');
+      }
+    }
+
+    function actualizarIngresos(valorSuscriptores) {
+      var precioPromedio = getResumen().precioPromedio || 14.5;
+      var ingresoDiario = valorSuscriptores * precioPromedio * 12 / 365;
+      var ahora = new Date();
+      var medianoche = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate()).getTime();
+      var segsDelDia = (ahora.getTime() - medianoche) / 1000;
+      var acumulado = ingresoDiario * (segsDelDia / 86400);
+      var el = document.getElementById('heroIngresos');
+      if (el) el.textContent = '$' + numUs(acumulado);
+    }
+
+    function actualizarBadge(delta) {
+      var badge = document.getElementById('heroLiveBadge');
+      var deltaEl = document.getElementById('heroDeltaDisplay');
+      if (!badge) return;
+      badge.classList.remove('live-up', 'live-down', 'live-flat');
+      if (delta === null) {
+        badge.classList.add('live-flat');
+        if (deltaEl) deltaEl.textContent = '';
+        return;
+      }
+      if (delta > 0) {
+        badge.classList.add('live-up');
+        if (deltaEl) deltaEl.textContent = '▲ +' + delta;
+      } else if (delta < 0) {
+        badge.classList.add('live-down');
+        if (deltaEl) deltaEl.textContent = '▼ ' + delta;
+      } else {
+        badge.classList.add('live-flat');
+        if (deltaEl) deltaEl.textContent = '• 0';
+      }
+    }
+
+    function actualizar(estado, delta) {
+      var numEl = document.getElementById('heroCounter');
+      numEl.classList.remove('flash-up', 'flash-down');
+      if (delta !== null) {
+        if (delta < 0) numEl.classList.add('flash-down');
+        else numEl.classList.add('flash-up');
+      }
+      renderDigits(numEl, numUs(estado.valor));
+      actualizarBadge(delta);
+      actualizarIngresos(estado.valor);
+    }
+
+    function init() {
+      resumenCache = Disney.datos.resumen();
+      estadoContador = Disney.contador.obtenerEstado();
+      actualizar(estadoContador, null);
+
+      if (intervalo) clearInterval(intervalo);
+      intervalo = setInterval(function () {
+        var resultado = Disney.contador.siguienteTick(estadoContador);
+        estadoContador = resultado.estado;
+        actualizar(estadoContador, resultado.delta);
+      }, 2000);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
+  </script>
+</body>
+</html>

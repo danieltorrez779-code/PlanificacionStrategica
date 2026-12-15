@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Disney+ | Simulador e IA</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="index.html" class="brand">
+      <img src="img/logo-disney.png" alt="Disney+" class="nav-logo-img"
+           style="height: 32px; width: auto; display: block;">
+    </a>
+    <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <nav class="nav">
+      <a href="index.html">INICIO</a>
+      <a href="planes.html">PLANES Y EN VIVO</a>
+      <a href="datos.html">HISTORIAL DE TARIFAS</a>
+      <a href="simulador.html" class="active">SIMULADOR E IA</a>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <div class="page-head">
+      <div>
+        <h1 class="page-title">Simulador <span>de Precios + IA</span></h1>
+        <p class="page-sub">Prueba distintos precios y descubre el impacto al instante</p>
+      </div>
+      <div class="page-actions">
+        <a class="btn btn-ghost" href="planes.html">← Ver planes</a>
+        <a class="btn btn-ghost" href="datos.html">Ver historial</a>
+      </div>
+    </div>
+
+    <!-- PASO 1: SELECTOR DE PLAN -->
+    <section class="card" data-reveal style="margin-bottom:20px;">
+      <div class="card-body">
+        <div class="sim-label">Paso 1 · ¿Qué plan quieres simular?</div>
+        <div class="sim-plan-selector">
+          <button type="button" class="sim-plan-btn" data-plan="Estándar">
+            <span class="sim-plan-icon">📺</span>
+            <span class="sim-plan-name">Estándar</span>
+            <span class="sim-plan-price">$12.49 / mes</span>
+          </button>
+          <button type="button" class="sim-plan-btn active" data-plan="Premium">
+            <span class="sim-plan-icon">⭐</span>
+            <span class="sim-plan-name">Premium</span>
+            <span class="sim-plan-price">$18.99 / mes</span>
+          </button>
+          <button type="button" class="sim-plan-btn" data-plan="todos">
+            <span class="sim-plan-icon">🎯</span>
+            <span class="sim-plan-name">Ambos planes</span>
+            <span class="sim-plan-price">combinados</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PASO 2: PRECIOS -->
+    <section class="card" data-reveal style="margin-bottom:20px;">
+      <div class="card-head">
+        <div class="card-title">
+          Paso 2 · Elige un precio para probar
+          <small>Haz clic en cualquiera de estas opciones</small>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="sim-presets" id="simPresets"></div>
+      </div>
+    </section>
+
+    <!-- PASO 3: COMPARACIÓN -->
+    <div class="sim-label" style="margin:28px 4px 14px;">Paso 3 · Antes vs. Tu simulación</div>
+    <section class="sim-compare-grid" id="simCompare" aria-live="polite" data-reveal></section>
+
+    <!-- GRÁFICO + CONSEJOS -->
+    <div class="grid-2" style="margin-top:24px;">
+
+      <section class="card" data-reveal>
+        <div class="card-head">
+          <div class="card-title">
+            Comparación visual
+            <small>Disney+ hoy vs. tu simulación (millones de USD)</small>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="chart-canvas-wrap">
+            <canvas id="graficoComparativo"></canvas>
+          </div>
+          <div style="display:flex; gap:20px; justify-content:center; margin-top:14px; font-size:11.5px; color:var(--muted);">
+            <span style="display:inline-flex; align-items:center; gap:6px;">
+              <span style="width:12px; height:12px; border-radius:3px; background:#5a5f68;"></span>
+              Disney+ Hoy
+            </span>
+            <span style="display:inline-flex; align-items:center; gap:6px;">
+              <span style="width:12px; height:12px; border-radius:3px; background:linear-gradient(135deg,#ffffff,#c8cdd7);"></span>
+              Tu simulación
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" data-reveal style="align-self:start;">
+        <div class="card-head">
+          <div class="card-title">
+            Recomendaciones IA
+            <small>En lenguaje sencillo, según tu simulación</small>
+          </div>
+          <div class="spacer"></div>
+          <span class="badge badge-publico" id="contadorConsejos">0 consejos</span>
+        </div>
+        <div class="card-body">
+          <div class="ai-list" id="listaConsejos"></div>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/simulador.js"></script>
+</body>
+</html>

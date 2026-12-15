@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Disney+ | Historial de Tarifas</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="index.html" class="brand">
+      <img src="img/logo-disney.png" alt="Disney+" class="nav-logo-img"
+           style="height: 32px; width: auto; display: block;">
+    </a>
+    <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <nav class="nav">
+      <a href="index.html">INICIO</a>
+      <a href="planes.html">PLANES Y EN VIVO</a>
+      <a href="datos.html" class="active">HISTORIAL DE TARIFAS</a>
+      <a href="simulador.html">SIMULADOR E IA</a>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <div class="page-head">
+      <div>
+        <h1 class="page-title">Historial de Tarifas <span>de Disney+</span></h1>
+        <p class="page-sub">
+          Registra las tarifas oficiales por año (rango $6.99 – $24.99) · los suscriptores se ajustan automáticamente por elasticidad
+        </p>
+      </div>
+      <div class="page-actions">
+        <a class="btn btn-ghost" href="planes.html">← Ver planes</a>
+        <a class="btn btn-cyan magnetic" href="simulador.html">Ir al simulador →</a>
+      </div>
+    </div>
+
+    <!-- FORMULARIO SIMPLIFICADO · 3 campos -->
+    <section class="card glow-card" data-reveal style="margin-bottom:22px;">
+      <div class="card-head">
+        <div class="card-title">
+          Nuevo registro de tarifa
+          <small>Elige año, plan y nueva tarifa · suscriptores y costos se calculan automáticamente</small>
+        </div>
+      </div>
+      <div class="card-body">
+        <form id="formRegistro" novalidate>
+          <div class="form-grid" style="grid-template-columns: repeat(3, 1fr);">
+            <div class="field">
+              <label for="periodo">Año</label>
+              <input type="number" id="periodo" step="1" min="2000" max="2100" placeholder="2026" required>
+            </div>
+            <div class="field">
+              <label for="plan">Plan</label>
+              <select id="plan" required>
+                <option value="">— Elige un plan —</option>
+                <option value="Estándar">Disney+ Estándar</option>
+                <option value="Premium">Disney+ Premium</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="precio">Nueva tarifa oficial (USD / mes)</label>
+              <input type="number" id="precio" step="0.01" min="6.99" max="24.99" placeholder="12.49" required>
+              <small style="font-size:10.5px; color:var(--muted); margin-top:4px;">
+                Rango comercial real: <strong style="color:var(--text-dim);">$6.99 – $24.99</strong>
+              </small>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary magnetic">Guardar tarifa</button>
+            <button type="reset" class="btn btn-ghost" id="btnLimpiar">Limpiar formulario</button>
+            <span class="form-msg" id="formMsg"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- HISTORIAL -->
+    <section class="card" data-reveal>
+      <div class="card-head">
+        <div class="card-title">
+          Historial de registros oficiales
+          <small id="metaTabla">Cargando…</small>
+        </div>
+        <div class="spacer"></div>
+        <button class="btn btn-cyan btn-sm" id="btnRestaurar" title="Reemplaza los datos actuales por los históricos reales de Disney+">
+          Restaurar datos históricos
+        </button>
+      </div>
+
+      <div class="card-body" style="padding-bottom:0;">
+        <div class="diagnostico ok" style="margin-top:0; margin-bottom:0;">
+          <div class="diagnostico-title">
+            <span class="diagnostico-tag">Escenario Base</span>
+            El último registro guardado es el Escenario Base del Simulador
+          </div>
+          <div class="diagnostico-text">
+            El último registro de cada plan se convierte automáticamente en el <strong>Escenario Base</strong> del Simulador. Al registrar una nueva tarifa, los suscriptores se ajustan por elasticidad (<strong>−8% de clientes por cada +10% de precio</strong>).
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table" id="tablaDatos">
+          <thead>
+            <tr>
+              <th>Año</th>
+              <th>Plan</th>
+              <th class="num">Tarifa / mes</th>
+              <th class="num">Suscriptores</th>
+              <th class="num">Costos</th>
+              <th class="num">Ingresos</th>
+              <th class="num">Ganancia</th>
+              <th>Variación</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/datos.js"></script>
+</body>
+</html>
